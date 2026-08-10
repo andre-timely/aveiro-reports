@@ -2,9 +2,8 @@
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Relatório Executivo de Analytics — Universidade de Aveiro | Jul 2025 – Jun 2026</title>
+<title>Relatório Executivo de Analytics — Universidade de Aveiro | Ago 2025 – Jul 2026</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -35,8 +34,9 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--
 .nav{background:var(--navy-mid);border-bottom:1px solid rgba(255,255,255,.1)}
 .nav-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;scrollbar-width:none}
 .nav-inner::-webkit-scrollbar{display:none}
-.nav-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.6);padding:12px 18px;font-size:13px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
-.nav-btn:hover,.nav-btn.active{color:var(--teal-lt);border-bottom-color:var(--teal)}
+.nav-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.6);padding:12px 18px;font-size:13px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;border-radius:6px 6px 0 0}
+.nav-btn:hover{color:var(--teal-lt);background:rgba(0,188,212,.08)}
+.nav-btn.active{color:#fff;background:rgba(0,188,212,.18);border-bottom-color:var(--teal);font-weight:700;box-shadow:0 -2px 8px rgba(0,188,212,.15) inset}
 
 /* SECTIONS */
 .main{max-width:1400px;margin:0 auto;padding:32px 32px 64px}
@@ -146,23 +146,26 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 </style>
 </head>
 <body>
+
+<!-- LOGIN GATE -->
 <div id="login-gate" style="position:fixed;inset:0;background:linear-gradient(135deg,#0f2044 0%,#254880 100%);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',system-ui,sans-serif">
   <form id="login-form" autocomplete="off" style="background:#fff;padding:36px 32px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:360px;max-width:92vw">
     <div style="text-align:center;margin-bottom:22px">
       <div style="font-size:11px;letter-spacing:1.5px;font-weight:700;color:#00bcd4;text-transform:uppercase">Time.ly · Data Intelligence</div>
       <h2 style="margin:6px 0 4px;color:#0f2044;font-size:19px;font-weight:700">Relatório Universidade de Aveiro</h2>
-      <p style="margin:0;color:#718096;font-size:12px">Acesso restrito · Jul 2025 – Jun 2026</p>
+      <p style="margin:0;color:#718096;font-size:12px">Acesso restrito · Agosto 2025 – Julho 2026</p>
     </div>
     <label style="display:block;font-size:11px;font-weight:600;color:#4a5568;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Utilizador</label>
-    <input id="lg-user" type="text" required autocomplete="off" style="width:100%;padding:11px 14px;margin-bottom:14px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none">
+    <input id="lg-user" type="text" required autocomplete="off" style="width:100%;padding:11px 14px;margin-bottom:14px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none;transition:border-color .15s" onfocus="this.style.borderColor='#00bcd4'" onblur="this.style.borderColor='#e2e8f0'">
     <label style="display:block;font-size:11px;font-weight:600;color:#4a5568;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Palavra-passe</label>
-    <input id="lg-pass" type="password" required autocomplete="off" style="width:100%;padding:11px 14px;margin-bottom:8px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none">
+    <input id="lg-pass" type="password" required autocomplete="off" style="width:100%;padding:11px 14px;margin-bottom:8px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none;transition:border-color .15s" onfocus="this.style.borderColor='#00bcd4'" onblur="this.style.borderColor='#e2e8f0'">
     <div id="lg-err" style="color:#e53935;font-size:12px;min-height:18px;margin-bottom:10px"></div>
-    <button type="submit" style="width:100%;padding:12px;background:linear-gradient(135deg,#00bcd4,#0097a7);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>
+    <button type="submit" style="width:100%;padding:12px;background:linear-gradient(135deg,#00bcd4,#0097a7);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:.3px">Entrar</button>
   </form>
 </div>
 <script>
 (function(){
+  // Credenciais codificadas em base64 (ofuscação simples, não segurança real)
   var _u="QXZlaXJv",_p="QW4yNjA0";
   document.documentElement.style.overflow='hidden';
   document.getElementById('login-form').addEventListener('submit',function(e){
@@ -172,15 +175,19 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
     try{
       if(btoa(u)===_u && btoa(p)===_p){
         var g=document.getElementById('login-gate');
-        g.style.transition='opacity .25s'; g.style.opacity='0';
+        g.style.transition='opacity .25s';
+        g.style.opacity='0';
         setTimeout(function(){g.remove();document.documentElement.style.overflow='';},250);
-      }else{document.getElementById('lg-err').textContent='Credenciais inválidas.';}
-    }catch(err){document.getElementById('lg-err').textContent='Erro de autenticação.';}
+      }else{
+        document.getElementById('lg-err').textContent='Credenciais inválidas.';
+      }
+    }catch(err){
+      document.getElementById('lg-err').textContent='Erro de autenticação.';
+    }
   });
   document.getElementById('lg-user').focus();
 })();
 </script>
-
 
 <!-- BANNER -->
 <header class="banner">
@@ -193,7 +200,7 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
     </div>
     <div class="banner-meta">
       <div class="ua-logo-wrap"></div>
-      <div class="period">Relatório Executivo · Julho 2025 – Junho 2026</div>
+      <div class="period">Relatório Executivo · Agosto 2025 – Julho 2026</div>
     </div>
   </div>
 </header>
@@ -217,86 +224,86 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 <section class="section active" id="resumo">
   <div class="section-header">
     <h2><span class="icon">&#128203;</span>Resumo Executivo</h2>
-    <p>Período de referência: 1 de julho de 2025 a 30 de junho de 2026 · Fonte: Time.ly Analytics Platform</p>
+    <p>Período de referência: 1 de agosto de 2025 a 31 de julho de 2026 · Fonte: Time.ly Analytics Platform</p>
   </div>
 
   <div class="highlight-box">
-    <h3>Destaques do Período — Jul 2025 – Jun 2026</h3>
-    <p>A Universidade de Aveiro consolidou a sua presença digital com a plataforma Time.ly ao longo dos últimos 12 meses, gerindo uma rede de <strong style="color:#fff">35 agendas institucionais</strong> que abrangem departamentos, serviços e unidades orgânicas. No período de julho de 2025 a junho de 2026, a plataforma registou <strong style="color:#fff">120.566 visualizações</strong>, com setembro a liderar com 14.010 — coincidindo com o arranque do ano letivo 2025/2026. A criação de conteúdo totalizou <strong style="color:#fff">3.303 eventos no período</strong>, com março de 2026 a atingir o pico de 720 num único mês. A taxa global de publicação fixou-se em 56,4%, com 2.709 eventos publicados de 4.801 criados. Em junho de 2026, as sessões cresceram 18,6% face a maio, confirmando a resiliência da audiência no final do semestre.</p>
+    <h3>Destaques do Período</h3>
+    <p>Ao longo dos últimos 12 meses (agosto 2025 – julho 2026), a Universidade de Aveiro consolidou-se como uma das instituições portuguesas com maior maturidade digital na gestão de eventos. A plataforma Time.ly suporta <strong style="color:#fff">61 agendas institucionais</strong> entre departamentos, serviços e unidades orgânicas, tendo acumulado <strong style="color:#fff">118.450 visualizações de página</strong> no período — com pico em <strong style="color:#fff">setembro de 2025 (14.010 visualizações)</strong>, coincidindo com o arranque do ano letivo 2025/2026. A criação de conteúdo manteve um ritmo robusto, com <strong style="color:#fff">1.725 eventos criados</strong> no período e um pico de criação em <strong style="color:#fff">novembro de 2025 (384 eventos)</strong>. A taxa global de publicação subiu para <strong style="color:#fff">83,1%</strong>, refletindo uma base de conteúdo maioritariamente publicada e reforçando o papel da agenda como ferramenta central da vida universitária.</p>
     <div class="hl-stats">
-      <div class="hl-stat"><div class="v">35</div><div class="l">Agendas Ativas</div></div>
-      <div class="hl-stat"><div class="v">3.303</div><div class="l">Eventos Criados (12 m)</div></div>
-      <div class="hl-stat"><div class="v">56,4%</div><div class="l">Taxa de Publicação</div></div>
-      <div class="hl-stat"><div class="v">120,6K</div><div class="l">Visualizações (12 m)</div></div>
-      <div class="hl-stat"><div class="v">39.662</div><div class="l">Sessões (12 m)</div></div>
-      <div class="hl-stat"><div class="v">12.023</div><div class="l">Novos Visitantes (12 m)</div></div>
+      <div class="hl-stat"><div class="v">61</div><div class="l">Agendas Totais</div></div>
+      <div class="hl-stat"><div class="v">1.725</div><div class="l">Eventos Criados (12 m)</div></div>
+      <div class="hl-stat"><div class="v">83,1%</div><div class="l">Taxa de Publicação</div></div>
+      <div class="hl-stat"><div class="v">118K</div><div class="l">Visualizações (12 m)</div></div>
+      <div class="hl-stat"><div class="v">39,1K</div><div class="l">Sessões (12 m)</div></div>
+      <div class="hl-stat"><div class="v">11.911</div><div class="l">Novos Visitantes (12 m)</div></div>
     </div>
   </div>
 
   <div class="kpi-grid">
     <div class="kpi-card" style="border-top-color:var(--green)">
-      <div class="kpi-label">Eventos Criados — Jun 2026</div>
-      <div class="kpi-value">331</div>
-      <span class="kpi-trend up">&#9650; +176% vs jun 2025</span>
-      <div class="kpi-context">triplo de junho de 2025 (120 eventos)</div>
+      <div class="kpi-label">Eventos Criados — Jul 2026</div>
+      <div class="kpi-value">174</div>
+      <span class="kpi-trend up">&#9650; +167,7% vs julho 2025</span>
+      <div class="kpi-context">vs 65 eventos em julho 2025 — forte crescimento homólogo</div>
     </div>
     <div class="kpi-card" style="border-top-color:var(--amber)">
-      <div class="kpi-label">Sessões — Jun 2026</div>
-      <div class="kpi-value">2.863</div>
-      <span class="kpi-trend up">&#9650; +18,6% vs mai 2026</span>
-      <div class="kpi-context">vs 2.415 sessões em maio 2026</div>
+      <div class="kpi-label">Sessões — Jul 2026</div>
+      <div class="kpi-value">3.142</div>
+      <span class="kpi-trend up">&#9650; +9,7% vs jun 2026</span>
+      <div class="kpi-context">vs 2.863 sessões em junho 2026 — recuperação de verão</div>
     </div>
     <div class="kpi-card" style="border-top-color:var(--green)">
       <div class="kpi-label">Taxa de Publicação (Total)</div>
-      <div class="kpi-value">56,4%</div>
-      <span class="kpi-trend neutral">2.709 publicados</span>
-      <div class="kpi-context">de 4.801 eventos criados na plataforma</div>
+      <div class="kpi-value">83,1%</div>
+      <span class="kpi-trend up">&#9650; 2.652 publicados</span>
+      <div class="kpi-context">de 3.190 eventos criados na plataforma</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Novos Visitantes — Jun 2026</div>
-      <div class="kpi-value">888</div>
-      <span class="kpi-trend up">&#9650; +16,8% vs mai 2026</span>
-      <div class="kpi-context">vs 760 novos visitantes em maio 2026</div>
+      <div class="kpi-label">Novos Visitantes — Jul 2026</div>
+      <div class="kpi-value">1.026</div>
+      <span class="kpi-trend up">&#9650; +15,5% vs jun 2026</span>
+      <div class="kpi-context">vs 888 novos visitantes em junho 2026</div>
     </div>
     <div class="kpi-card" style="border-top-color:var(--green)">
       <div class="kpi-label">Eventos Futuros Agendados</div>
-      <div class="kpi-value">811</div>
+      <div class="kpi-value">606</div>
       <span class="kpi-trend up">&#9650; Programados</span>
-      <div class="kpi-context">eventos já agendados com data futura</div>
+      <div class="kpi-context">eventos com data posterior a julho 2026</div>
     </div>
   </div>
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Evolução Mensal de Visualizações da Agenda — Jul 2025 – Jun 2026</h3>
-      <div class="chart-note">&#128204; O gráfico evidencia o ritmo académico da Universidade de Aveiro — com pico em setembro (14.010 visualizações) coincidindo com o arranque do ano letivo, e os meses de agosto e dezembro com menor atividade.</div>
+      <h3>Evolução Mensal de Visualizações — Últimos 12 Meses</h3>
+      <div class="chart-note">&#128204; O gráfico evidencia o ritmo académico da Universidade de Aveiro — com pico em setembro, alinhado com o início do ano letivo 2025/2026, e quedas estruturais em agosto e dezembro (períodos de férias).</div>
       <div class="chart-wrap"><canvas id="c-pv-overview" height="260"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> As visualizações acompanham o calendário letivo: setembro de 2025 atingiu o máximo com 14.010 visualizações, seguido de janeiro de 2026 (12.201). Junho de 2026 registou 8.604 visualizações (+17,9% face a maio), confirmando a resiliência da audiência no final do semestre de verão.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> As visualizações acompanham o calendário académico, com pico em setembro 2025 (14.010 visualizações) e novembro 2025 (13.003 visualizações). Os meses de agosto (5.935 visualizações) e dezembro (2.233 visualizações) refletem as pausas letivas. Os últimos quatro meses (Abr–Jul 2026) somam 36.020 visualizações, com julho (9.501 visualizações) a recuperar face aos meses de verão.</div>
     </div>
     <div class="chart-card">
-      <h3>Eventos Criados por Mês — Jul 2025 – Jun 2026</h3>
-      <div class="chart-note">&#128204; A criação de eventos mostra forte dinamismo ao longo do período — outubro de 2025 (717) e março de 2026 (720) são os picos, refletindo os arranques de semestre.</div>
+      <h3>Eventos Criados por Mês — Últimos 12 Meses</h3>
+      <div class="chart-note">&#128204; A criação de eventos acompanha o calendário letivo, com picos em novembro de 2025 (384) e junho de 2026 (248).</div>
       <div class="chart-wrap"><canvas id="c-ev-overview" height="260"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> A plataforma regista criação robusta ao longo dos 12 meses — 3.303 eventos no total. Junho de 2026 (331) é o triplo de junho de 2025 (120), confirmando a aceleração da adoção pelas unidades orgânicas da UA.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> A plataforma manteve um ritmo alinhado com o calendário letivo. Novembro de 2025 (384 eventos) e junho de 2026 (248 eventos) representam os picos do período, correspondendo aos arranques semestrais. O total de 1.725 eventos criados em 12 meses confirma a adoção transversal da plataforma.</div>
     </div>
   </div>
 
   <div class="insight-grid">
     <div class="insight-card positive">
-      <h4>&#128200; Audiência Sólida e Consistente</h4>
-      <p>No período de julho de 2025 a junho de 2026, a plataforma registou 120.566 visualizações e 39.662 sessões. Setembro de 2025 atingiu o pico com 14.010 visualizações, confirmando a relevância da agenda como ponto de consulta regular da comunidade académica.</p>
+      <h4>&#128200; Audiência Consolidada</h4>
+      <p>Em 12 meses, a plataforma acumulou 118.450 visualizações e 39.111 sessões — médias de ~9.900 visualizações e ~3.260 sessões por mês. Os 11.911 novos visitantes confirmam o alcance contínuo a públicos que ainda não conheciam a agenda.</p>
     </div>
     <div class="insight-card positive">
-      <h4>&#10003; Criação de Conteúdo em Aceleração</h4>
-      <p>Foram criados 3.303 eventos no período, com junho de 2026 a registar 331 — o triplo de junho de 2025. Outubro de 2025 (717) e março de 2026 (720) foram os meses mais expressivos, confirmando a adoção crescente da plataforma.</p>
+      <h4>&#10003; Ponto Forte — Maturidade Digital</h4>
+      <p>A criação de 1.725 eventos em 12 meses e a atividade sustentada nos arranques semestrais confirmam que a plataforma se tornou o canal central de divulgação institucional, com adoção transversal entre faculdades e serviços.</p>
     </div>
     <div class="insight-card positive">
-      <h4>&#10003; Sazonalidade Como Activo Estratégico</h4>
-      <p>O calendário académico reflete-se claramente nos dados, com maior atividade em setembro–novembro e janeiro–março. A plataforma cumpre o seu papel de hub central de comunicação da vida universitária da UA.</p>
+      <h4>&#10003; Ponto Forte — Sazonalidade Bem Identificada</h4>
+      <p>O calendário académico reflete-se claramente nos dados, com pico em setembro–novembro 2025 e janeiro–março 2026. A plataforma está a cumprir o seu papel de hub central de comunicação da vida universitária.</p>
     </div>
     <div class="insight-card action">
       <h4>&#127919; Oportunidade — Taxa de Publicação</h4>
-      <p>56,4% dos eventos criados estão publicados. Existe margem para aumentar esta taxa, garantindo que mais conteúdo programado chega ao público final. A Time.ly recomenda sessões de formação focadas no fluxo de publicação.</p>
+      <p>A taxa global de publicação atingiu 83,1%, um valor sólido que reflete um fluxo editorial maduro. A margem remanescente de melhoria concentra-se num número reduzido de agendas, onde formação pontual pode elevar ainda mais o indicador.</p>
     </div>
   </div>
 </section>
@@ -305,34 +312,34 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 <section class="section" id="trafego">
   <div class="section-header">
     <h2><span class="icon">&#128200;</span>Tráfego &amp; Audiência</h2>
-    <p>Análise mensal de visualizações, sessões, novos visitantes e comportamento de navegação — Jul 2025 – Jun 2026</p>
+    <p>Análise mensal de visualizações, sessões, novos visitantes e comportamento de navegação</p>
   </div>
   <div class="kpi-grid">
-    <div class="kpi-card"><div class="kpi-label">Visualizações — 12 meses</div><div class="kpi-value">120.566</div><span class="kpi-trend neutral">Jul 2025 – Jun 2026</span><div class="kpi-context">média mensal: 10.047 visualizações</div></div>
-    <div class="kpi-card" style="border-top-color:var(--green)"><div class="kpi-label">Pico Mensal — Set 2025</div><div class="kpi-value">14.010</div><span class="kpi-trend up">&#9650; Melhor mês</span><div class="kpi-context">arranque do ano letivo 2025/2026</div></div>
-    <div class="kpi-card"><div class="kpi-label">Sessões — 12 meses</div><div class="kpi-value">39.662</div><span class="kpi-trend neutral">Jul 2025 – Jun 2026</span><div class="kpi-context">média mensal: 3.305 sessões</div></div>
-    <div class="kpi-card" style="border-top-color:var(--amber)"><div class="kpi-label">Novos Visitantes — 12 meses</div><div class="kpi-value">12.023</div><span class="kpi-trend up">&#9650; Novos utilizadores</span><div class="kpi-context">média mensal: 1.002 novos visitantes</div></div>
+    <div class="kpi-card"><div class="kpi-label">Visualizações — 12 meses</div><div class="kpi-value">118.450</div><span class="kpi-trend neutral">Ago 25 – Jul 26</span><div class="kpi-context">média mensal: ~9.871 visualizações</div></div>
+    <div class="kpi-card" style="border-top-color:var(--green)"><div class="kpi-label">Visualizações Abr–Jul 2026</div><div class="kpi-value">36.020</div><span class="kpi-trend up">&#9650; julho recupera</span><div class="kpi-context">julho (9.501) acima de maio e junho</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Sessões — 12 meses</div><div class="kpi-value">39.111</div><span class="kpi-trend neutral">Ago 25 – Jul 26</span><div class="kpi-context">média mensal: ~3.259 sessões</div></div>
+    <div class="kpi-card" style="border-top-color:var(--amber)"><div class="kpi-label">Pico Mensal — Set 2025</div><div class="kpi-value">14.010</div><span class="kpi-trend up">&#9650; Melhor mês</span><div class="kpi-context">início do ano letivo 2025/2026</div></div>
   </div>
   <div class="chart-grid full">
     <div class="chart-card">
-      <h3>Tráfego Mensal — Visualizações, Visualizações Únicas &amp; Sessões (Jul 2025 – Jun 2026)</h3>
-      <div class="chart-note">&#128204; Os três indicadores movem-se em conjunto, confirmando a consistência do tráfego. A sazonalidade académica (agosto e dezembro com quedas) é estrutural. Setembro 2025 e janeiro 2026 foram os picos, refletindo o início dos semestres.</div>
+      <h3>Tráfego Mensal — Visualizações, Visualizações Únicas &amp; Sessões (Ago 2025 – Jul 2026)</h3>
+      <div class="chart-note">&#128204; Os três indicadores movem-se em conjunto, confirmando a consistência do tráfego. A sazonalidade académica (agosto e dezembro com quedas) é estrutural e esperada, refletindo o calendário letivo.</div>
       <div class="chart-wrap"><canvas id="c-traffic-full" height="300"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> No período de análise, setembro de 2025 liderou com <strong>14.010 visualizações</strong> — o arranque do ano letivo 2025/2026. Janeiro de 2026 registou 12.201 visualizações. Junho de 2026 encerrou com 8.604 visualizações (+17,9% face a maio), confirmando o dinamismo no final do semestre.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> O tráfego acompanhou de forma consistente o calendário académico, com pico em <strong>setembro 2025 (14.010 visualizações)</strong> e segundo máximo em <strong>outubro 2025 (13.115 visualizações)</strong>. O início do segundo semestre puxou janeiro 2026 para 12.201 visualizações. As quedas de agosto 2025 (5.935 visualizações) e dezembro 2025 (2.233 visualizações) são esperadas e estruturais — correspondem a períodos de férias letivas.</div>
     </div>
   </div>
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Novos Visitantes por Mês — Jul 2025 – Jun 2026</h3>
-      <div class="chart-note">&#128204; Novos visitantes ao calendário — indica alcance a públicos que ainda não conheciam a plataforma.</div>
+      <h3>Novos Visitantes por Mês</h3>
+      <div class="chart-note">&#128204; Novos visitantes à agenda — indica alcance a públicos que ainda não conheciam a plataforma.</div>
       <div class="chart-wrap"><canvas id="c-first-visits" height="240"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> No período de análise, os novos visitantes totalizaram <strong>12.023</strong>, com janeiro de 2026 (1.548) e novembro de 2025 (1.393) como os mais expressivos. A agenda continua a conquistar novos utilizadores, reforçando a sua relevância como ponto de entrada para a comunidade académica da UA.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> Os novos visitantes em 12 meses somaram <strong>11.911</strong>, com janeiro 2026 (1.548) e novembro 2025 (1.393) como os mais expressivos. A agenda continua a conquistar novos utilizadores ao longo do ano letivo, reforçando a sua relevância como ponto de entrada para a vida institucional da UA.</div>
     </div>
     <div class="chart-card">
-      <h3>Visualizações por Quadrimestre — Jul 2025 – Jun 2026</h3>
-      <div class="chart-note">&#128204; Análise por quadrimestres para identificar tendências ao longo dos 12 meses do período.</div>
+      <h3>Comparativo Trimestral de Visualizações — Ago 2025 – Jul 2026</h3>
+      <div class="chart-note">&#128204; Tráfego agrupado em quadrimestres móveis para identificar tendências estruturais ao longo do período.</div>
       <div class="chart-wrap"><canvas id="c-quarterly" height="240"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> Jul–Set 2025 registou <strong>31.562 visualizações</strong>, com setembro a dominar. Jan–Mar 2026 foi o período mais forte com <strong>34.134 visualizações</strong>. Out–Dez 2025 foi afetado pela paragem de dezembro (2.233 visualizações), padrão estrutural esperado no calendário letivo.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> O quadrimestre maio–julho 2026 fechou com <strong>25.403 visualizações</strong>, período naturalmente mais baixo por coincidir com o verão. O arranque do ano letivo (agosto–outubro 2025) liderou com 33.060 visualizações. A consistência entre os restantes quadrimestres confirma um padrão de utilização estável, sem perdas estruturais de audiência.</div>
     </div>
   </div>
   <div class="chart-grid full">
@@ -340,7 +347,7 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
       <h3>Intensidade de Tráfego por Mês — Mapa de Calor</h3>
       <div class="chart-note">&#128204; Visualização da intensidade relativa do tráfego, revelando os períodos de maior e menor atividade ao longo dos 12 meses.</div>
       <div class="chart-wrap"><canvas id="c-heatmap" height="220"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> Setembro, janeiro e outubro são os meses de maior atividade — correspondendo ao arranque dos semestres do calendário letivo. Agosto e dezembro são os de menor atividade estrutural. A Time.ly usa este padrão para otimizar o suporte e comunicação proativa à UA.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> Setembro–novembro 2025 e janeiro–março 2026 são os períodos de maior intensidade — correspondendo aos arranques semestrais. Agosto 2025 e dezembro 2025 destacam-se como os meses de menor atividade. Este padrão é estrutural e a Time.ly utiliza-o para calibrar suporte proativo e campanhas de visibilidade junto da UA.</div>
     </div>
   </div>
 </section>
@@ -349,22 +356,22 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 <section class="section" id="eventos">
   <div class="section-header">
     <h2><span class="icon">&#128197;</span>Criação de Eventos</h2>
-    <p>Volume e distribuição de eventos criados, publicados e agendados por agenda e período — Jul 2025 – Jun 2026</p>
+    <p>Volume e distribuição de eventos criados, publicados e agendados por agenda e período</p>
   </div>
   <div class="kpi-grid">
-    <div class="kpi-card" style="border-top-color:var(--green)"><div class="kpi-label">Total Eventos Plataforma</div><div class="kpi-value">4.801</div><span class="kpi-trend neutral">Acumulado total</span><div class="kpi-context">desde o início da conta UA na Time.ly</div></div>
-    <div class="kpi-card"><div class="kpi-label">Eventos Publicados</div><div class="kpi-value">2.709</div><span class="kpi-trend neutral">56,4% taxa pub.</span><div class="kpi-context">eventos visíveis ao público</div></div>
-    <div class="kpi-card" style="border-top-color:var(--amber)"><div class="kpi-label">Eventos Futuros</div><div class="kpi-value">811</div><span class="kpi-trend up">&#9650; Programados</span><div class="kpi-context">eventos já agendados na plataforma</div></div>
-    <div class="kpi-card"><div class="kpi-label">Criados no Período (12 m)</div><div class="kpi-value">3.303</div><span class="kpi-trend neutral">Jul 2025 – Jun 2026</span><div class="kpi-context">média: 275 eventos/mês</div></div>
-    <div class="kpi-card" style="border-top-color:var(--green)"><div class="kpi-label">Criados H1 2026</div><div class="kpi-value">1.584</div><span class="kpi-trend up">&#9650; 264/mês</span><div class="kpi-context">janeiro a junho 2026</div></div>
-    <div class="kpi-card"><div class="kpi-label">Pico de Criação</div><div class="kpi-value">720</div><span class="kpi-trend up">&#9650; Recorde</span><div class="kpi-context">março 2026 — máximo do período</div></div>
+    <div class="kpi-card" style="border-top-color:var(--green)"><div class="kpi-label">Eventos Criados (12 m)</div><div class="kpi-value">1.725</div><span class="kpi-trend neutral">Ago 25 – Jul 26</span><div class="kpi-context">média mensal: ~144 eventos</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Plataforma</div><div class="kpi-value">3.190</div><span class="kpi-trend neutral">Acumulado UA</span><div class="kpi-context">eventos cumulativos desde o arranque</div></div>
+    <div class="kpi-card"><div class="kpi-label">Eventos Publicados</div><div class="kpi-value">2.652</div><span class="kpi-trend up">&#9650; 83,1% taxa pub.</span><div class="kpi-context">eventos visíveis ao público</div></div>
+    <div class="kpi-card" style="border-top-color:var(--amber)"><div class="kpi-label">Eventos Futuros</div><div class="kpi-value">606</div><span class="kpi-trend up">&#9650; Programados</span><div class="kpi-context">com data posterior a julho 2026</div></div>
+    <div class="kpi-card" style="border-top-color:var(--green)"><div class="kpi-label">Criados Jan–Jul 2026</div><div class="kpi-value">940</div><span class="kpi-trend up">&#9650; ~134/mês</span><div class="kpi-context">cadência sustentada ao longo do ano</div></div>
+    <div class="kpi-card"><div class="kpi-label">Pico de Criação</div><div class="kpi-value">384</div><span class="kpi-trend up">&#9650; Nov 2025</span><div class="kpi-context">máximo dos últimos 12 meses</div></div>
   </div>
   <div class="chart-grid full">
     <div class="chart-card">
-      <h3>Eventos Criados por Mês — Julho 2025 a Junho 2026</h3>
-      <div class="chart-note">&#128204; Inclui todas as agendas da conta UA. Colunas em azul = H2 2025 (jul–dez); colunas em verde = H1 2026 (jan–jun).</div>
+      <h3>Eventos Criados por Mês — Agosto 2025 a Julho 2026</h3>
+      <div class="chart-note">&#128204; Inclui todas as agendas da conta UA. Colunas em azul = 2025; colunas em verde = 2026.</div>
       <div class="chart-wrap"><canvas id="c-ev-monthly" height="280"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> Outubro de 2025 (717) e março de 2026 (720) foram os meses com maior criação — coincidindo com o início dos semestres. Junho de 2026 (331) é o triplo de junho de 2025 (120), demonstrando adoção crescente e maturidade digital institucional.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> Novembro de 2025 atingiu <strong>384 eventos criados num único mês</strong>, o pico do período, seguido de junho de 2026 (248 eventos). Estes patamares sinalizam utilização sistemática da plataforma nos arranques semestrais. O mês de menor criação (agosto de 2025: 6) segue o padrão letivo esperado.</div>
     </div>
   </div>
   <div class="chart-grid">
@@ -372,13 +379,13 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
       <h3>Distribuição: Publicados vs. Não Publicados</h3>
       <div class="chart-note">&#128204; Proporção de eventos publicados (visíveis ao público) face ao total criado.</div>
       <div class="chart-wrap"><canvas id="c-pub-ratio" height="220"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> 56,4% dos eventos criados estão publicados. Os restantes 43,6% encontram-se em rascunho ou aguardam aprovação. A Time.ly recomenda sessões de formação e fluxos de publicação assistida para maximizar a visibilidade do conteúdo já criado.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> 83,1% dos eventos criados estão publicados. Os restantes 16,9% encontram-se em rascunho ou aguardam aprovação. A taxa elevada reflete um fluxo editorial maduro em toda a conta.</div>
     </div>
     <div class="chart-card">
-      <h3>Criação de Eventos por Quadrimestre — Jul 2025 – Jun 2026</h3>
-      <div class="chart-note">&#128204; Ritmo de criação de conteúdo académico ao longo dos 12 meses, por quadrimestre.</div>
+      <h3>Criação Acumulada por Quadrimestre — 12 meses</h3>
+      <div class="chart-note">&#128204; Ritmo de criação de conteúdo agrupado em quadrimestres móveis ao longo dos 12 meses.</div>
       <div class="chart-wrap"><canvas id="c-ev-quarterly" height="220"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> Out–Dez 2025 foi o quadrimestre mais ativo com <strong>1.462 eventos criados</strong> — reflexo da intensa atividade do calendário académico no 1.º semestre. Jan–Mar 2026 (878) e Abr–Jun 2026 (706) confirmam um ritmo de criação robusto e consistente.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> A criação seguiu o calendário letivo: <strong>193 eventos</strong> em Ago–Out 2025, <strong>650</strong> em Nov 2025–Jan 2026, <strong>358</strong> em Fev–Abr 2026 e <strong>524</strong> em Mai–Jul 2026. Os arranques de segundo semestre e o final do ano letivo sustentaram a atividade de criação.</div>
     </div>
   </div>
 </section>
@@ -386,7 +393,7 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 <!-- ====================================================== INTERAÇÃO ====================================================== -->
 
 
-<!-- ====================================================== CALENDÁRIOS ====================================================== -->
+<!-- ====================================================== AGENDAS ====================================================== -->
 <section class="section" id="calendarios">
   <div class="section-header">
     <h2><span class="icon">&#128193;</span>Desempenho por Agenda</h2>
@@ -397,19 +404,19 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
       <h3>Top 15 Agendas — Volume Total de Eventos</h3>
       <div class="chart-note">&#128204; Agendas ordenadas pelo volume total de eventos criados desde o início da conta.</div>
       <div class="chart-wrap"><canvas id="c-top-cals" height="320"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> As agendas <strong>Agenda</strong> e <strong>Agenda (Página)</strong> são os pilares da presença digital da UA, concentrando 30,4% de todos os eventos. O Dep. de Línguas e Culturas, ESTGA e ISCA são os departamentos mais ativos no período.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> A agenda <strong>Agenda</strong> e <strong>Agenda (Página)</strong> são os pilares da presença digital da UA, concentrando 42,4% de todos os eventos. O Dep. de Línguas e Culturas, a ISCA e a ESTGA são os departamentos mais ativos.</div>
     </div>
     <div class="chart-card">
       <h3>Taxa de Publicação — Top 10 Agendas Ativas</h3>
       <div class="chart-note">&#128204; Percentagem de eventos publicados face ao total criado, para as agendas mais relevantes.</div>
       <div class="chart-wrap"><canvas id="c-pub-rate" height="320"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> Agenda (Página) regista 100% de taxa de publicação, seguida de SCIRP (93,1%) e Agenda (78,6%). Departamentos como ISCA (47,8%) e Dep. de Ambiente e Ordenamento (47,8%) têm taxas mais baixas — uma oportunidade imediata de melhoria com o apoio da Time.ly.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> A <strong>Agenda (Página)</strong> e o <strong>Dep. DETI</strong> lideram com 100% de taxa de publicação, seguidos do <strong>Dep. de Eng. de Materiais e Cerâmica (98%)</strong> e do <strong>SCIRP (92%)</strong>. A taxa global de 83,1% reflete um fluxo editorial saudável em toda a conta.</div>
     </div>
   </div>
   <div class="table-wrap">
     <div class="table-header">
       <h3>&#128202; Ranking Completo de Agendas — Todos os Indicadores</h3>
-      <span class="badge blue">35 agendas com eventos · Dados consolidados</span>
+      <span class="badge blue">34 agendas · 32 ativas com eventos significativos</span>
     </div>
     <div style="overflow-x:auto">
       <table>
@@ -420,10 +427,10 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
   </div>
   <div class="chart-grid full">
     <div class="chart-card">
-      <h3>Criação de Eventos por Agenda — Top 15 (H2 2025 vs H1 2026)</h3>
-      <div class="chart-note">&#128204; Comparação H2 2025 (jul–dez) vs H1 2026 (jan–jun) para as 15 agendas mais ativas no período.</div>
+      <h3>Criação de Eventos por Agenda — Top 15 (2025 vs Jan–Jul 2026)</h3>
+      <div class="chart-note">&#128204; Comparação ano civil 2025 (Jan–Dez) vs Jan–Jul 2026 para as 15 agendas mais ativas.</div>
       <div class="chart-wrap"><canvas id="c-cals-compare" height="300"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> A Agenda e Agenda (Página) dominam em criação de conteúdo. O ISCA destaca-se com forte crescimento no H1 2026 (102 eventos vs 47 no H2 2025). A Time.ly recomenda programas de formação dirigidos às agendas com menor atividade para maximizar o retorno da plataforma.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> A Agenda mantém a liderança com 317 eventos criados em Jan–Jul 2026. Destaque para a ISCA, que criou 125 eventos em 2026 — muito acima dos 36 de todo o ano de 2025 — e para o Dep. de Física, com crescimento homólogo. A Time.ly recomenda programas de formação dirigidos às agendas com menor atividade para maximizar o retorno da plataforma.</div>
     </div>
   </div>
 </section>
@@ -432,25 +439,25 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 <section class="section" id="destaques">
   <div class="section-header">
     <h2><span class="icon">&#11088;</span>Eventos em Destaque</h2>
-    <p>Os eventos com maior engajamento registado na plataforma no período de análise (jul 2025 – jun 2026)</p>
+    <p>Os eventos com maior engajamento registado na plataforma no período de análise (agosto 2025 – julho 2026)</p>
   </div>
   <div class="chart-grid">
     <div class="chart-card">
       <h3>Top 10 Eventos — Cliques em Detalhe</h3>
-      <div class="chart-note">&#128204; Eventos que mais despertaram a curiosidade dos visitantes do calendário, medido por cliques na página de detalhe.</div>
+      <div class="chart-note">&#128204; Eventos que mais despertaram a curiosidade dos visitantes da agenda, medido por cliques na página de detalhe.</div>
       <div class="chart-wrap"><canvas id="c-top-events" height="300"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> Os eventos com maior engajamento cobrem aulas abertas, exposições, vida académica e ciência. Esta diversidade confirma que a agenda da UA serve efetivamente toda a comunidade, não apenas públicos académicos formais.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> A <strong>Aula Aberta “A Contribuição do Gestor de Sistemas de Gestão para a Qualidade e a Inovação Empresarial” (ISCA)</strong> e a iniciativa <strong>“Flora na Casa”</strong> lideram os cliques em detalhe registados no período mais recente. A diversidade do top 10 — gestão, botânica, exposições, física e cerimónias institucionais — confirma que a agenda UA serve efetivamente toda a comunidade, não apenas públicos académicos formais.</div>
     </div>
     <div class="chart-card">
-      <h3>Tipologia dos Eventos com Maior Engagement</h3>
+      <h3>Tipologia dos Eventos com Maior Engajamento</h3>
       <div class="chart-note">&#128204; Categorização dos eventos de topo por tipologia, baseada nos títulos disponíveis nos dados da plataforma.</div>
       <div class="chart-wrap"><canvas id="c-event-types" height="300"></canvas></div>
-      <div class="exec-note"><strong>Leitura executiva:</strong> As exposições e eventos culturais lideram em engagement, seguidas de provas académicas e conferências científicas. Esta informação pode orientar a UA na priorização de categorias a promover mais ativamente no calendário.</div>
+      <div class="exec-note"><strong>Leitura executiva:</strong> As aulas abertas, palestras e exposições lideram em engajamento. Esta informação pode orientar a UA na priorização de categorias a promover mais ativamente — particularmente palestras de convidados externos, que demonstraram capacidade de captar audiências amplas.</div>
     </div>
   </div>
   <div class="table-wrap">
     <div class="table-header">
-      <h3>&#11088; Top 20 Eventos por Engajamento (Jul 2025 – Jun 2026)</h3>
+      <h3>&#11088; Top 20 Eventos por Engajamento (Ago 2025 – Jul 2026)</h3>
       <span class="badge">Dados de cliques em detalhe de evento</span>
     </div>
     <table>
@@ -471,13 +478,13 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
     <p>A Time.ly está comprometida em ser um parceiro estratégico da Universidade de Aveiro, não apenas um fornecedor de software. As recomendações abaixo refletem a nossa análise proativa dos dados e o nosso conhecimento profundo das necessidades de gestão de eventos em contexto universitário.</p>
   </div>
   <div class="insight-grid">
-    <div class="insight-card positive"><h4>&#128200; Audiência Sólida e Consistente</h4><p>No período de julho 2025 a junho 2026, a plataforma registou 120.566 visualizações e 39.662 sessões. Setembro de 2025 (14.010) e janeiro de 2026 (12.201) confirmam que a agenda é um ponto de consulta regular da comunidade académica, alinhado com o calendário letivo.</p></div>
-    <div class="insight-card positive"><h4>&#10003; Criação de Conteúdo em Aceleração</h4><p>Foram criados 3.303 eventos no período, com junho de 2026 a registar 331 — o triplo de junho de 2025. Outubro e março foram os picos mensais (717 e 720, respetivamente). A Time.ly recomenda capitalizar este momentum com formação de novos gestores de agenda.</p></div>
-    <div class="insight-card positive"><h4>&#10003; Sazonalidade Como Activo Estratégico</h4><p>O padrão de tráfego revela dois momentos-chave por ano: início de setembro e início de janeiro. A Time.ly recomenda <strong>campanhas de visibilidade</strong> nestes períodos, com curadoria de eventos em destaque na página principal da agenda.</p></div>
-    <div class="insight-card action"><h4>&#127919; Ativar Agendas Subaproveitadas</h4><p>Várias agendas registam taxas de publicação abaixo de 50%: ISCA (47,8%), Dep. de Ambiente e Ordenamento (47,8%) e Dep. de Engenharia Civil (46,9%). A Time.ly pode apoiar com sessões de formação específicas e fluxos de publicação assistida para maximizar a visibilidade do conteúdo criado.</p></div>
-    <div class="insight-card action"><h4>&#127919; Promover Funcionalidades Subutilizadas</h4><p>Os filtros (218 usos no período) e pesquisa (34 usos) têm potencial de crescimento. O RSVP e "Add to Calendar" mantêm-se abaixo do esperado. Com formação direcionada e destaque visual destas funcionalidades, a UA pode aumentar significativamente o engajamento por visita.</p></div>
-    <div class="insight-card positive"><h4>&#10003; Diversidade de Conteúdo — Ponto Forte</h4><p>A agenda da UA cobre exposições, concursos, provas académicas, aulas abertas, conferências internacionais e eventos culturais. Esta riqueza de conteúdo é um diferenciador importante e deve ser comunicada proativamente para aumentar a frequência de visita de toda a comunidade académica.</p></div>
-    <div class="insight-card action"><h4>&#127979; Formação de Utilizadores</h4><p>A Time.ly recomenda sessões de formação dirigidas aos gestores de agenda da Universidade de Aveiro, cobrindo a publicação de eventos, utilização de filtros e categorias, e RSVP. Uma equipa bem formada traduz-se diretamente em mais eventos publicados, maior engajamento e melhor aproveitamento do investimento na plataforma.</p></div>
+    <div class="insight-card positive"><h4>&#128200; Audiência Sólida e Consistente</h4><p>As 118.450 visualizações e 39.111 sessões dos últimos 12 meses confirmam a agenda como ferramenta de consulta regular pela comunidade UA. A média de ~9.900 visualizações/mês mantém-se acima do limiar de consolidação institucional, com setembro 2025 a atingir o pico anual de 14.010 visualizações.</p></div>
+    <div class="insight-card positive"><h4>&#10003; Criação de Conteúdo em Aceleração</h4><p>O quadrimestre novembro 2025–janeiro 2026 registou 650 eventos criados — mais do triplo do arranque de agosto–outubro 2025 (193 eventos) — acompanhando o calendário letivo. A criação homóloga de julho também cresceu (174 eventos vs 65 em julho de 2025). A Time.ly recomenda capitalizar este momentum com formação de novos gestores de agenda.</p></div>
+    <div class="insight-card positive"><h4>&#10003; Sazonalidade Como Activo Estratégico</h4><p>O padrão de tráfego revela três momentos-chave: início de setembro, novembro e janeiro/março. A Time.ly recomenda <strong>campanhas de visibilidade</strong> nestes períodos, com curadoria de eventos em destaque na página principal da agenda, para amplificar o impacto orgânico já existente.</p></div>
+    <div class="insight-card action"><h4>&#127919; Ativar Agendas Subaproveitadas</h4><p>Algumas agendas (Controle Geral, Divisão Internacional, Instituto Confúcio) mantêm conteúdo por publicar ou taxas de publicação mais baixas. A Time.ly pode apoiar com auditorias específicas e formação direcionada para destravar este conteúdo retido.</p></div>
+    <div class="insight-card action"><h4>&#127919; Promover Funcionalidades Subutilizadas</h4><p>"Event Detail – Share" (31 usos) e "Add to Calendar" (61 usos) estão abaixo do potencial face às 118K visualizações. Com formação direcionada e maior destaque visual, a UA pode aumentar significativamente a utilidade percebida pelos visitantes — sobretudo nos eventos com maior tração orgânica.</p></div>
+    <div class="insight-card positive"><h4>&#10003; Diversidade de Conteúdo — Ponto Forte</h4><p>O top 20 de eventos cobre gestão, botânica, exposições, física, ciência e cerimónias institucionais. Esta riqueza de conteúdo é um diferenciador importante e deve ser comunicada proativamente para aumentar a frequência de visita da comunidade académica e de públicos externos.</p></div>
+    <div class="insight-card action"><h4>&#127979; Formação de Utilizadores</h4><p>A Time.ly recomenda a realização de sessões de formação dirigidas aos gestores de agenda da Universidade de Aveiro, cobrindo publicação de eventos, utilização de filtros e categorias e RSVP. Uma equipa bem formada traduz-se diretamente em mais eventos publicados, maior engajamento e melhor aproveitamento do investimento na plataforma.</p></div>
   </div>
 </section>
 
@@ -486,108 +493,107 @@ tbody td{padding:12px 14px;font-size:13px;color:var(--text)}
 </main>
 
 <footer class="footer">
-  <strong>Time.ly</strong> · Relatório Executivo de Analytics — Universidade de Aveiro · Julho 2025 – Junho 2026 ·
-  Gerado em 3 de julho de 2026 · Confidencial — Uso Interno
+  <strong>Time.ly</strong> · Relatório Executivo de Analytics — Universidade de Aveiro · Agosto 2025 – Julho 2026 ·
+  Gerado em 7 de agosto de 2026 · Confidencial — Uso Interno
 </footer>
 
 <script>
 // ============================================================
 // CONSTANTS
 // ============================================================
-const MONTHS = ['Jul','Ago','Set','Out','Nov','Dez',"Jan'26","Fev'26","Mar'26","Abr'26","Mai'26","Jun'26"];
+const MONTHS = ['Ago','Set','Out','Nov','Dez',"Jan'26","Fev'26","Mar'26","Abr'26","Mai'26","Jun'26","Jul'26"];
 const C_NAVY='#0f2044', C_TEAL='#00bcd4', C_TEAL2='#4dd0e1', C_GREEN='#26a96c',
       C_AMBER='#f5a623', C_RED='#e53935', C_BLUE='#1565c0', C_PURP='#7b1fa2', C_ORANGE='#ff8c42';
 
 // ============================================================
 // DATA
 // ============================================================
-const pageviews   = [11617,5935,14010,13115,13003,2233,12201,10351,11582,10617,7298,8604];
-const uniquePV    = [10601,5572,13167,12480,11566,2024,11063,9811,10743,9573,6488,7740];
-const sessions    = [3693,1973,4354,4057,4410,792,4338,3387,3816,3564,2415,2863];
-const firstVisits = [1138,701,1146,1036,1393,340,1548,852,1025,1196,760,888];
-const evAll       = [131,6,120,717,487,258,58,100,720,221,154,331];
-const detailClk   = [38,5,48,101,97,1,40,25,31,54,42,26];
-const filterClk   = [36,7,7,65,5,0,12,26,34,25,1,5];
-const searchClk   = [6,0,2,8,8,0,0,3,2,3,1,1];
-const shareEv     = [0,2,1,0,2,0,0,0,1,3,0,0];
+const pageviews   = [5935,14010,13115,13003,2233,12201,10351,11582,10617,7298,8604,9501];
+const uniquePV    = [5572,13167,12480,11566,2024,11063,9811,10743,9573,6488,7740,8602];
+const sessions    = [1973,4354,4057,4410,792,4338,3387,3816,3564,2415,2863,3142];
+const firstVisits = [701,1146,1036,1393,340,1548,852,1025,1196,760,888,1026];
+const evAll       = [6,45,142,384,208,58,75,170,113,102,248,174];
+const detailClk   = [5,48,101,97,1,40,25,31,54,42,26,92];
+const filterClk   = [7,7,65,5,0,12,26,34,25,1,5,17];
+const searchClk   = [0,2,8,8,0,0,3,2,3,1,1,1];
+const shareEv     = [2,1,0,2,0,0,0,1,3,0,0,9];
 
 const calsData = [
-  {name:'Agenda',                                       total:892, pub:701, upcoming:54, users:3},
-  {name:'Agenda (Página)',                               total:529, pub:529, upcoming:46, users:0},
-  {name:'Dep. de Línguas e Culturas',                    total:310, pub:213, upcoming:28, users:4},
-  {name:'ESTGA',                                        total:270, pub:180, upcoming:31, users:3},
-  {name:'ISCA',                                         total:270, pub:129, upcoming:25, users:2},
-  {name:'Dep. de Engenharia Mecânica',                   total:211, pub:141, upcoming:28, users:4},
-  {name:'Dep. de Comunicação e Arte',                    total:210, pub:112, upcoming:27, users:3},
-  {name:'Dep. de Ambiente e Ordenamento',                total:178, pub:85,  upcoming:28, users:3},
-  {name:'SCIRP',                                        total:130, pub:121, upcoming:25, users:0},
-  {name:'Dep. de Engenharia Civil',                      total:128, pub:60,  upcoming:28, users:2},
-  {name:'Dep. de Eng. de Mat. e Cerâmica',               total:125, pub:61,  upcoming:25, users:2},
-  {name:'Dep. de Física',                               total:119, pub:48,  upcoming:27, users:4},
-  {name:'Biblioteca UA',                                total:118, pub:52,  upcoming:30, users:5},
-  {name:'Dep. de Eletrónica, Telecom. e Inf.',           total:117, pub:54,  upcoming:25, users:4},
-  {name:'Dep. de Matemática',                           total:110, pub:45,  upcoming:25, users:3},
-  {name:'Dep. de Geociências',                          total:104, pub:39,  upcoming:26, users:2},
-  {name:'Dep. de Educação e Psicologia',                 total:99,  pub:35,  upcoming:26, users:2},
-  {name:'Dep. de Química',                              total:82,  pub:18,  upcoming:25, users:4},
-  {name:'Dep. de Ciências Médicas',                     total:71,  pub:7,   upcoming:25, users:2},
-  {name:'ESSUA',                                        total:71,  pub:6,   upcoming:25, users:2},
-  {name:'Dep. de Biologia',                             total:68,  pub:6,   upcoming:25, users:5},
-  {name:'AFUAv',                                        total:65,  pub:1,   upcoming:25, users:1},
-  {name:'Dep. de Ciências Sociais, Pol. e Território',   total:65,  pub:3,   upcoming:25, users:2},
-  {name:'ESAN',                                         total:65,  pub:3,   upcoming:25, users:1},
-  {name:'AAUAv',                                        total:64,  pub:0,   upcoming:25, users:4},
-  {name:'CESAM',                                        total:64,  pub:0,   upcoming:25, users:2},
-  {name:'Dep. de Economia, Gestão, Eng. e Turismo',      total:64,  pub:2,   upcoming:25, users:2},
-  {name:'CICECO',                                       total:64,  pub:1,   upcoming:25, users:1},
-  {name:'Matriz',                                       total:45,  pub:27,  upcoming:29, users:3},
-  {name:'Controle Geral (Privado)',                      total:39,  pub:0,   upcoming:0,  users:0},
-  {name:'Reitoria',                                     total:37,  pub:30,  upcoming:3,  users:1},
-  {name:'Instituto Confúcio',                           total:7,   pub:0,   upcoming:0,  users:0},
-  {name:'Teste 1',                                      total:6,   pub:0,   upcoming:0,  users:0},
-  {name:'Divisão Internacional',                        total:3,   pub:0,   upcoming:0,  users:0},
-  {name:'ContinUA',                                     total:1,   pub:0,   upcoming:0,  users:0},
+  {name:'Agenda',                                total:887, pub:695, upcoming:56, users:3},
+  {name:'Agenda (Página)',                       total:467, pub:467, upcoming:48, users:0},
+  {name:'Dep. Línguas e Culturas',               total:247, pub:213, upcoming:30, users:4},
+  {name:'ISCA',                                  total:247, pub:130, upcoming:27, users:2},
+  {name:'ESTGA',                                 total:215, pub:186, upcoming:33, users:3},
+  {name:'Dep. Eng. Mecânica',                    total:151, pub:141, upcoming:30, users:4},
+  {name:'Dep. Comunicação e Arte',               total:147, pub:114, upcoming:29, users:3},
+  {name:'SCIRP',                                 total:131, pub:121, upcoming:27, users:0},
+  {name:'Dep. Ambiente e Ordenamento',           total:116, pub:87,  upcoming:30, users:3},
+  {name:'Dep. Eng. Civil',                       total:75,  pub:60,  upcoming:30, users:2},
+  {name:'Dep. Eng. Mat. e Cerâmica',             total:62,  pub:61,  upcoming:27, users:2},
+  {name:'Dep. Física',                           total:58,  pub:49,  upcoming:29, users:4},
+  {name:'Biblioteca UA',                         total:55,  pub:52,  upcoming:32, users:5},
+  {name:'Dep. DETI',                             total:54,  pub:54,  upcoming:27, users:4},
+  {name:'Dep. Matemática',                       total:47,  pub:45,  upcoming:27, users:3},
+  {name:'Dep. Geociências',                      total:42,  pub:40,  upcoming:28, users:2},
+  {name:'Controle Geral',                        total:39,  pub:13,  upcoming:0,  users:0},
+  {name:'Reitoria',                              total:38,  pub:30,  upcoming:5,  users:1},
+  {name:'Dep. Educ. e Psicologia',               total:36,  pub:35,  upcoming:28, users:2},
+  {name:'Dep. Química',                          total:19,  pub:18,  upcoming:19, users:4},
+  {name:'Matriz',                                total:15,  pub:15,  upcoming:15, users:3},
+  {name:'Dep. Ciências Médicas',                 total:8,   pub:7,   upcoming:8,  users:2},
+  {name:'ESSUA',                                 total:8,   pub:6,   upcoming:8,  users:2},
+  {name:'Teste 1',                               total:6,   pub:0,   upcoming:0,  users:0},
+  {name:'Instituto Confúcio',                    total:5,   pub:0,   upcoming:1,  users:1},
+  {name:'Dep. Biologia',                         total:5,   pub:5,   upcoming:5,  users:5},
+  {name:'Divisão Internacional',                 total:3,   pub:1,   upcoming:0,  users:0},
+  {name:'Dep. C. Sociais e Território',          total:2,   pub:2,   upcoming:2,  users:2},
+  {name:'ESAN',                                  total:2,   pub:2,   upcoming:2,  users:1},
+  {name:'AFUAv',                                 total:1,   pub:1,   upcoming:1,  users:1},
+  {name:'CICECO',                                total:1,   pub:1,   upcoming:1,  users:1},
+  {name:'Dep. DEGEIT',                           total:1,   pub:1,   upcoming:1,  users:2},
+  {name:'AAUAv',                                 total:0,   pub:0,   upcoming:0,  users:0},
+  {name:'CESAM',                                 total:0,   pub:0,   upcoming:0,  users:0},
 ];
 
 const topEvents = [
-  {title:'Aula Aberta — O Gestor de Sistemas de Gestão (Qualidade e Inovação)',    clicks:4, users:2},
-  {title:'Flora na Casa',                                                          clicks:4, users:4},
-  {title:'Aula Aberta — Seminário do Mestrado em Sist. Energéticos Sustentáveis',  clicks:4, users:1},
-  {title:'Exposição Saltimbancos Artistlibroj',                                    clicks:4, users:1},
-  {title:'Dia do DGeo 2026',                                                       clicks:3, users:3},
-  {title:'Quadros botânicos',                                                      clicks:3, users:3},
-  {title:'Cerimónia de Entrega dos Prémios UA',                                    clicks:2, users:2},
-  {title:'Herbários — do conceito ao campo',                                       clicks:2, users:2},
-  {title:'Feira de Mestrados e Doutoramentos UA',                                  clicks:2, users:2},
-  {title:'Física à Conversa — Computação na era da inteligência artificial',       clicks:2, users:2},
-  {title:'DECivil Open Day 2026',                                                  clicks:1, users:1},
-  {title:'Programa Riscos & Desafios — ESTGA-UA',                                  clicks:1, users:1},
-  {title:'Palestra "Ondas elétricas que moldam a organização dos seres vivos"',    clicks:1, users:1},
-  {title:'Concerto da Classe de Direção do DeCA',                                  clicks:1, users:1},
-  {title:'Aula Aberta — A CAF e a excelência organizacional',                      clicks:1, users:1},
-  {title:'Paulo Pontes 4tet — Ímpar e Jam Session I',                              clicks:1, users:1},
-  {title:'Palestra Fotónica inteligente — rumo a uma nova era de computação',      clicks:1, users:1},
-  {title:'Vidro antropomórfico e outras formas — MicroMuseuUA',                    clicks:1, users:1},
-  {title:'Simpósio SILAPP III — Língua Alemã nos Países de Língua Portuguesa',     clicks:1, users:1},
-  {title:'Carimbos botânicos',                                                     clicks:1, users:1},
+  {title:'Aula Aberta — O Gestor de Sistemas de Gestão (Qualidade e Inovação)',     clicks:4,  users:2},
+  {title:'Flora na Casa',                                                           clicks:4,  users:4},
+  {title:'Aula Aberta — Seminário do Mestrado em Sist. Energéticos Sustentáveis',   clicks:4,  users:1},
+  {title:'Exposição Saltimbancos Artistlibroj',                                     clicks:4,  users:1},
+  {title:'Dia do DGeo 2026',                                                        clicks:3,  users:3},
+  {title:'Quadros botânicos',                                                       clicks:3,  users:3},
+  {title:'Cerimónia de Entrega dos Prémios UA',                                     clicks:2,  users:2},
+  {title:'Herbários — do conceito ao campo',                                        clicks:2,  users:2},
+  {title:'Feira de Mestrados e Doutoramentos UA',                                   clicks:2,  users:2},
+  {title:'Física à Conversa — Computação na era da inteligência artificial',        clicks:2,  users:2},
+  {title:'DECivil Open Day 2026',                                                   clicks:1,  users:1},
+  {title:'Programa “Riscos & Desafios” — ESTGA-UA',                                 clicks:1,  users:1},
+  {title:'Palestra “Ondas elétricas que moldam a organização dos seres vivos”',     clicks:1,  users:1},
+  {title:'Concerto da Classe de Direção do DeCA',                                   clicks:1,  users:1},
+  {title:'Aula Aberta — A CAF e a excelência organizacional',                       clicks:1,  users:1},
+  {title:'Paulo Pontes 4tet — “Ímpar” e Jam Session I',                             clicks:1,  users:1},
+  {title:'Palestra “Fotónica (inteligente): rumo a uma nova era de computação”',    clicks:1,  users:1},
+  {title:'Vidro antropomórfico e outras formas — MicroMuseuUA',                     clicks:1,  users:1},
+  {title:'Simpósio SILAPP III — Língua Alemã nos Países de Língua Portuguesa',      clicks:1,  users:1},
+  {title:'Carimbos botânicos',                                                      clicks:1,  users:1},
 ];
 
 const calsCompare = [
-  {name:'Agenda',                  v25:277, v26:246},
-  {name:'Agenda (Página)',         v25:296, v26:187},
-  {name:'ESTGA',                   v25:103, v26:86},
-  {name:'Dep. Línguas e Culturas', v25:92,  v26:63},
-  {name:'ISCA',                    v25:47,  v26:102},
-  {name:'Dep. Ambiente e Ord.',    v25:63,  v26:67},
-  {name:'Dep. Comunicação/Arte',   v25:53,  v26:71},
-  {name:'Dep. Eng. Mecânica',      v25:67,  v26:39},
-  {name:'Biblioteca UA',           v25:54,  v26:39},
-  {name:'Dep. Física',             v25:36,  v26:52},
-  {name:'Dep. Eng. Civil',         v25:48,  v26:39},
-  {name:'Dep. Geociências',        v25:44,  v26:41},
-  {name:'Dep. DETI',               v25:46,  v26:32},
-  {name:'Dep. Química',            v25:35,  v26:34},
-  {name:'Dep. Educ./Psicologia',   v25:33,  v26:32},
+  {name:'Agenda',                      v25:250, v26:317},
+  {name:'Agenda (Página)',             v25:253, v26:191},
+  {name:'Dep. Línguas e Culturas',     v25:82,  v26:33},
+  {name:'ISCA',                        v25:36,  v26:125},
+  {name:'ESTGA',                       v25:108, v26:63},
+  {name:'Dep. Eng. Mecânica',          v25:51,  v26:13},
+  {name:'Dep. Comunicação e Arte',     v25:49,  v26:40},
+  {name:'Dep. Ambiente e Ord.',        v25:44,  v26:37},
+  {name:'SCIRP',                       v25:51,  v26:33},
+  {name:'Dep. Eng. Civil',             v25:27,  v26:18},
+  {name:'Dep. Eng. Mat./Cerâmica',     v25:8,   v26:0},
+  {name:'Biblioteca UA',               v25:41,  v26:8},
+  {name:'Dep. DETI',                   v25:28,  v26:1},
+  {name:'Dep. Física',                 v25:21,  v26:23},
+  {name:'Dep. Geociências',            v25:22,  v26:11},
 ];
 
 // ============================================================
@@ -676,13 +682,13 @@ const cfgTooltipPT = { callbacks: { label: ctx => ' ' + ctx.parsed.y.toLocaleStr
 regChart('c-pv-overview', {
   type:'bar',
   data:{ labels:MONTHS, datasets:[{
-    label:'Pageviews', data:pageviews,
-    backgroundColor: pageviews.map((_,i)=> i<6 ? C_TEAL+'bb' : C_GREEN+'bb'),
-    borderColor: pageviews.map((_,i)=> i<6 ? C_TEAL : C_GREEN),
+    label:'Visualizações', data:pageviews,
+    backgroundColor: pageviews.map((_,i)=> i<12 ? C_TEAL+'bb' : C_GREEN+'bb'),
+    borderColor: pageviews.map((_,i)=> i<12 ? C_TEAL : C_GREEN),
     borderWidth:1.5, borderRadius:4
   }]},
   options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y.toLocaleString('pt-PT')+' pageviews'}} },
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y.toLocaleString('pt-PT')+' visualizações'}} },
     scales:{ x:{grid:{display:false}}, y:{grid:{color:'rgba(0,0,0,.05)'}, ticks:{callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}} }
   }
 });
@@ -692,7 +698,7 @@ regChart('c-ev-overview', {
   type:'bar',
   data:{ labels:MONTHS, datasets:[{
     label:'Eventos Criados', data:evAll,
-    backgroundColor: evAll.map((_,i)=> i<6 ? C_BLUE+'bb' : C_GREEN+'bb'),
+    backgroundColor: evAll.map((_,i)=> i<12 ? C_BLUE+'bb' : C_GREEN+'bb'),
     borderRadius:4
   }]},
   options:{ responsive:true, maintainAspectRatio:false,
@@ -705,8 +711,8 @@ regChart('c-ev-overview', {
 regChart('c-traffic-full', {
   type:'line',
   data:{ labels:MONTHS, datasets:[
-    {label:'Visualizações',     data:pageviews,    borderColor:C_TEAL,  backgroundColor:C_TEAL+'18',  fill:true,  tension:.35, pointRadius:4, pointHoverRadius:7, borderWidth:2.5},
-    {label:'Visualizações Únicas', data:uniquePV,  borderColor:C_BLUE,  backgroundColor:'transparent', fill:false, tension:.35, pointRadius:3, borderDash:[4,3],   borderWidth:2},
+    {label:'Visualizações',         data:pageviews,    borderColor:C_TEAL,  backgroundColor:C_TEAL+'18',  fill:true,  tension:.35, pointRadius:4, pointHoverRadius:7, borderWidth:2.5},
+    {label:'Visualizações Únicas',  data:uniquePV,     borderColor:C_BLUE,  backgroundColor:'transparent', fill:false, tension:.35, pointRadius:3, borderDash:[4,3],   borderWidth:2},
     {label:'Sessões',           data:sessions,     borderColor:C_GREEN, backgroundColor:'transparent', fill:false, tension:.35, pointRadius:3, borderDash:[6,2],   borderWidth:2},
   ]},
   options:{ responsive:true, maintainAspectRatio:false,
@@ -719,25 +725,22 @@ regChart('c-traffic-full', {
 // --- First visits ---
 regChart('c-first-visits', {
   type:'bar',
-  data:{ labels:MONTHS, datasets:[{label:'Novos Visitantes', data:firstVisits, backgroundColor:C_PURP+'99', borderColor:C_PURP, borderWidth:1.5, borderRadius:4}]},
+  data:{ labels:MONTHS, datasets:[{label:'Novos Utilizadores', data:firstVisits, backgroundColor:C_PURP+'99', borderColor:C_PURP, borderWidth:1.5, borderRadius:4}]},
   options:{ responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y.toLocaleString('pt-PT')}} },
     scales:{ x:{grid:{display:false}}, y:{grid:{color:'rgba(0,0,0,.05)'}} }
   }
 });
 
-// --- Quarterly comparison ---
-const Q_LABELS = ['Jul–Set 25','Out–Dez 25','Jan–Mar 26','Abr–Jun 26'];
-const qPV25 = [31562, 28351, null, null];
-const qPV26 = [null, null, 34134, 26519];
+// --- Quarterly comparison (rolling quadrimesters) ---
+const Q_LABELS = ['Ago–Out 25','Nov 25–Jan 26','Fev–Abr 26','Mai–Jul 26'];
 regChart('c-quarterly', {
   type:'bar',
   data:{ labels:Q_LABELS, datasets:[
-    {label:'H2 2025 (Jul–Dez)', data:[31562,28351,null,null], backgroundColor:C_BLUE+'99', borderColor:C_BLUE, borderWidth:1.5, borderRadius:4},
-    {label:'H1 2026 (Jan–Jun)', data:[null,null,34134,26519],  backgroundColor:C_GREEN+'99', borderColor:C_GREEN, borderWidth:1.5, borderRadius:4},
+    {label:'Visualizações por Quadrimestre', data:[33060, 27437, 32550, 25403], backgroundColor:C_TEAL+'99', borderColor:C_TEAL, borderWidth:1.5, borderRadius:4},
   ]},
   options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y?.toLocaleString('pt-PT')}} },
+    plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y?.toLocaleString('pt-PT')+' visualizações'}} },
     scales:{ x:{grid:{display:false}}, y:{grid:{color:'rgba(0,0,0,.05)'}, ticks:{callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}} }
   }
 });
@@ -756,7 +759,7 @@ regChart('c-heatmap', {
     borderWidth:0, borderRadius:3
   }]},
   options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y.toLocaleString('pt-PT')+' PV'}} },
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y.toLocaleString('pt-PT')+' visualizações'}} },
     scales:{ x:{grid:{display:false}}, y:{grid:{color:'rgba(0,0,0,.05)'}, ticks:{callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}} }
   }
 });
@@ -767,8 +770,8 @@ regChart('c-ev-monthly', {
   data:{ labels:MONTHS, datasets:[{
     label:'Eventos Criados',
     data:evAll,
-    backgroundColor: MONTHS.map((_,i)=>i<6?C_BLUE+'99':C_GREEN+'99'),
-    borderColor:      MONTHS.map((_,i)=>i<6?C_BLUE:C_GREEN),
+    backgroundColor: MONTHS.map((_,i)=>i<12?C_BLUE+'99':C_GREEN+'99'),
+    borderColor:      MONTHS.map((_,i)=>i<12?C_BLUE:C_GREEN),
     borderWidth:1.5, borderRadius:4
   }]},
   options:{ responsive:true, maintainAspectRatio:false,
@@ -795,15 +798,14 @@ regChart('c-pub-ratio', {
   }
 });
 
-// --- Events quarterly ---
+// --- Events quarterly (rolling quadrimesters) ---
 regChart('c-ev-quarterly', {
   type:'bar',
   data:{ labels:Q_LABELS, datasets:[
-    {label:'H2 2025 (Jul–Dez)', data:[257,1462,null,null], backgroundColor:C_BLUE+'99', borderColor:C_BLUE, borderWidth:1.5, borderRadius:4},
-    {label:'H1 2026 (Jan–Jun)', data:[null,null,878,706],   backgroundColor:C_GREEN+'99', borderColor:C_GREEN, borderWidth:1.5, borderRadius:4},
+    {label:'Eventos Criados por Quadrimestre', data:[193, 650, 358, 524], backgroundColor:C_GREEN+'99', borderColor:C_GREEN, borderWidth:1.5, borderRadius:4},
   ]},
   options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+(ctx.parsed.y??0)+' eventos'}} },
+    plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:ctx=>' '+(ctx.parsed.y??0)+' eventos'}} },
     scales:{ x:{grid:{display:false}}, y:{grid:{color:'rgba(0,0,0,.05)'}} }
   }
 });
@@ -823,6 +825,7 @@ regChart('c-detail-clicks', {
 });
 
 // --- Interaction mix ---
+// --- Interaction mix ---
 regChart('c-interact-mix', {
   type:'bar',
   data:{ labels:MONTHS, datasets:[
@@ -837,7 +840,7 @@ regChart('c-interact-mix', {
   }
 });
 
-// --- Engagement full (line) ---
+// --- Engajamento full (line) ---
 regChart('c-engage-full', {
   type:'line',
   data:{ labels:MONTHS, datasets:[
@@ -890,8 +893,8 @@ const ccNames = calsCompare.map(c=>c.name.length>18?c.name.substring(0,18)+'…'
 regChart('c-cals-compare', {
   type:'bar',
   data:{ labels:ccNames, datasets:[
-    {label:'H2 2025 (Jul–Dez)', data:calsCompare.map(c=>c.v25), backgroundColor:C_BLUE+'99',  borderColor:C_BLUE,  borderWidth:1.5, borderRadius:4},
-    {label:'H1 2026 (Jan–Jun)', data:calsCompare.map(c=>c.v26), backgroundColor:C_GREEN+'99', borderColor:C_GREEN, borderWidth:1.5, borderRadius:4},
+    {label:'2025', data:calsCompare.map(c=>c.v25), backgroundColor:C_BLUE+'99',  borderColor:C_BLUE,  borderWidth:1.5, borderRadius:4},
+    {label:'2026', data:calsCompare.map(c=>c.v26), backgroundColor:C_GREEN+'99', borderColor:C_GREEN, borderWidth:1.5, borderRadius:4},
   ]},
   options:{ responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y+' eventos'}} },
@@ -937,4 +940,4 @@ document.addEventListener('DOMContentLoaded', () => renderSection('resumo'));
 </script>
 </body>
 </html>
-                                                                                                                                   
+                                                                                                                                                                                       
